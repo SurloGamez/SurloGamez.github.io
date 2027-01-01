@@ -1,0 +1,85 @@
+:root {
+  --ground: #4d7552;
+  --frame: #6b4426;
+  --frame-dark: #472b16;
+  --canvas: #f7f3e8;
+  --plaque: #ecdfc3;
+  --ink: #2e2118;
+
+  font: 17px/1.5 'Trebuchet MS', Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 2px;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  max-width: min(300px, calc(100vw - 48px));
+  padding: 10px 14px;
+  background: rgb(46 33 24 / 0.85);
+  color: var(--canvas);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+/* Would cover exhibits further down the road */
+.hud-away {
+  opacity: 0;
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.hud p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Appears when reached with Tab */
+.exhibit-list {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exhibit-list:not(:focus-within) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.exhibit-list button {
+  padding: 8px 12px;
+  border: 2px solid var(--frame);
+  background: var(--plaque);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
