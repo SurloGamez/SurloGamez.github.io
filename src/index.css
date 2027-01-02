@@ -1,49 +1,63 @@
 :root {
-  --ground: #4d7552;
-  --frame: #6b4426;
-  --frame-dark: #472b16;
-  --canvas: #f7f3e8;
-  --plaque: #ecdfc3;
-  --ink: #2e2118;
+  --sky: #a8d5e2; /* same as backgroundColor in createGallery.js */
+  --frame: #7d5a4c;
+  --frame-dark: #654638;
+  --canvas: #fffaf0;
+  --plaque: #f3e6d3;
+  --ink: #4a3540;
 
   font: 17px/1.5 'Trebuchet MS', Verdana, sans-serif;
   color: var(--ink);
-  background: var(--ground);
+  background: var(--sky);
+}
+
+/* Always there, or a page that only just fits would flicker as the scrollbar comes and goes */
+html {
+  overflow-y: scroll;
 }
 
 body {
   margin: 0;
-  overflow: hidden;
 }
 
 :focus-visible {
-  outline: 3px solid #f2b84b;
+  outline: 3px solid #6f54a3;
   outline-offset: 2px;
 }
 
 .stage {
   position: fixed;
   inset: 0;
-  touch-action: none;
+  touch-action: manipulation;
 }
 
 .stage canvas {
   display: block;
 }
 
+/* Hides the top of the tree, posters and all, during the intro */
+.clouds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 .hud {
   position: fixed;
-  top: 12px;
+  bottom: 12px;
   left: 12px;
   max-width: min(300px, calc(100vw - 48px));
   padding: 10px 14px;
-  background: rgb(46 33 24 / 0.85);
-  color: var(--canvas);
+  background: rgb(255 250 240 / 0.9);
+  color: var(--ink);
   pointer-events: none;
   transition: opacity 0.25s;
 }
 
-/* Would cover exhibits further down the road */
+/* Would cover exhibits further up the tree, or an open one */
 .hud-away {
   opacity: 0;
 }
@@ -64,10 +78,11 @@ body {
 .exhibit-list {
   position: fixed;
   left: 12px;
-  bottom: 12px;
+  top: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  z-index: 1;
 }
 
 .exhibit-list:not(:focus-within) {
@@ -75,11 +90,42 @@ body {
   pointer-events: none;
 }
 
-.exhibit-list button {
+.exhibit-list button,
+.skip {
   padding: 8px 12px;
   border: 2px solid var(--frame);
   background: var(--plaque);
   color: var(--ink);
   font: inherit;
   font-size: 0.85rem;
+}
+
+.skip {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  cursor: pointer;
+}
+
+/* Tall screens have the head at the bottom middle, so keep clear of it */
+@media (max-aspect-ratio: 1) {
+  .hud {
+    top: 12px;
+    bottom: auto;
+  }
+
+  .exhibit-list {
+    top: auto;
+    bottom: 12px;
+  }
+}
+
+/* Follows the open exhibit's frame on screen */
+.exhibit-slot {
+  position: fixed;
+  container-type: size;
+}
+
+.exhibit-slot:empty {
+  display: none;
 }

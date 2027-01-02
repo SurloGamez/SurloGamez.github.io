@@ -1,0 +1,39 @@
+.tree-overlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks go through to the exhibit */
+}
+
+.tree-poster {
+  position: absolute;
+  width: 0;
+}
+
+.tree-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A zero-width box at the top middle of the title, moved by the game every frame */
+.tree-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  display: flex;
+  justify-content: center;
+  transform: scale(0);
+  transform-origin: 0 0;
+}
+
+.tree-title span {
+  flex: none;
+  max-width: calc(240px * var(--zoom, 1));
+  color: var(--ink);
+  font-size: max(12px, calc(20px * var(--zoom, 1)));
+  line-height: 1.2;
+  text-align: center;
+}

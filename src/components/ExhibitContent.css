@@ -1,0 +1,106 @@
+/* Sits exactly on the paper of the frame drawn by Phaser, so it has no background */
+.exhibit {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: exhibit-in 0.4s ease-out;
+}
+
+.exhibit:focus {
+  outline: none;
+}
+
+.exhibit-media {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+
+.exhibit-media > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* No clip or poster yet */
+.exhibit-media:empty {
+  background: var(--plaque);
+}
+
+.exhibit-text {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px;
+}
+
+.exhibit-text h2 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.exhibit-text p {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 0.95rem;
+  white-space: pre-line; /* line breaks in exhibits.js show up here */
+}
+
+.exhibit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.exhibit-actions > * {
+  padding: 9px 14px;
+  border: 2px solid var(--frame);
+  background: transparent;
+  color: var(--frame);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.exhibit-actions > a {
+  background: var(--frame);
+  color: var(--canvas);
+}
+
+.exhibit-actions > :hover {
+  background: var(--frame-dark);
+  border-color: var(--frame-dark);
+  color: var(--canvas);
+}
+
+/* Wide frame: clip beside text */
+@container (aspect-ratio > 1) {
+  .exhibit {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .exhibit-media {
+    width: 46%; /* size of the clip or poster; the text takes the rest */
+    margin-left: 18px;
+  }
+
+  .exhibit-text {
+    max-height: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@keyframes exhibit-in {
+  from {
+    opacity: 0;
+  }
+}
